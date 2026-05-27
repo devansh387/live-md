@@ -1,0 +1,197 @@
+:root {
+  --bg: #f3efe7;
+  --panel: #fbfaf7;
+  --border: #d8cfbf;
+  --text: #1f1c17;
+  --muted: #6f675c;
+  --accent: #b77239;
+  --divider: #c2b39d;
+  --shadow: 0 18px 40px rgba(62, 46, 28, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(183, 114, 57, 0.14), transparent 32%),
+    linear-gradient(180deg, #f6f1e8 0%, #efe7d9 100%);
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 14px minmax(240px, 1fr);
+  width: min(1200px, 100%);
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(251, 250, 247, 0.82);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.pane-header h1,
+.pane-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#markdown-input {
+  flex: 1;
+  width: 100%;
+  padding: 22px;
+  border: 0;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 1rem/1.65 "Consolas", "Courier New", monospace;
+}
+
+#markdown-input::placeholder {
+  color: var(--muted);
+}
+
+.divider {
+  position: relative;
+  cursor: col-resize;
+  background:
+    linear-gradient(180deg, rgba(194, 179, 157, 0.2), rgba(194, 179, 157, 0.65), rgba(194, 179, 157, 0.2));
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  inset: 50% 3px auto;
+  height: 64px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(111, 103, 92, 0.7) 1.5px, transparent 2px) center/8px 10px repeat-y;
+}
+
+.preview-content {
+  flex: 1;
+  overflow: auto;
+  padding: 22px 26px 28px;
+  line-height: 1.7;
+}
+
+.preview-content > :first-child {
+  margin-top: 0;
+}
+
+.preview-content h1,
+.preview-content h2,
+.preview-content h3 {
+  line-height: 1.2;
+  margin-top: 1.6em;
+}
+
+.preview-content p,
+.preview-content ul,
+.preview-content ol,
+.preview-content blockquote,
+.preview-content pre {
+  margin: 0 0 1rem;
+}
+
+.preview-content code {
+  padding: 0.12rem 0.35rem;
+  border-radius: 6px;
+  background: rgba(183, 114, 57, 0.12);
+  font-size: 0.92em;
+}
+
+.preview-content pre {
+  overflow: auto;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f1e7d8;
+}
+
+.preview-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.preview-content blockquote {
+  margin-left: 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.preview-content a {
+  color: var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+body.is-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+@media (max-width: 780px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .pane {
+    min-height: 42vh;
+  }
+
+  .pane + .pane {
+    border-top: 1px solid var(--border);
+  }
+}
